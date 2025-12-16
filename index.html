@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshChain – Blockchain Supply Chain</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f4f6f9; }
+        h1 { text-align: center; margin-bottom: 20px; }
+
+        .panel {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            width: 100%; padding: 10px; margin: 8px 0;
+            border-radius: 6px; border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%; padding: 12px;
+            background: #0066ff; color: white;
+            border: none; border-radius: 6px;
+            cursor: pointer; font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover { background: #004bd1; }
+        .hidden { display: none; }
+        pre { background: #eee; padding: 10px; border-radius: 6px; white-space: pre-wrap; }
+    </style>
+</head>
+
+<body>
+
+<h1>FreshChain – Blockchain Food Tracking</h1>
+
+<!-- CONNECT WALLET -->
+<div class="panel">
+    <button id="connectWalletBtn">Connect Wallet</button>
+    <p id="walletAddress">Not connected</p>
+
+    <select id="roleSelect">
+        <option value="admin">Admin</option>
+        <option value="producer">Producer</option>
+        <option value="transporter">Transporter</option>
+        <option value="distributor">Distributor</option>
+        <option value="retailer">Retailer</option>
+        <option value="customer">Customer</option>
+    </select>
+
+    <button id="loginBtn">Login</button>
+</div>
+
+<!-- ===================== ADMIN ===================== -->
+<div id="adminPanel" class="panel hidden">
+    <h2>Admin Panel</h2>
+
+    <input id="producerAddress" placeholder="Producer Wallet">
+    <button onclick="registerProducer()">Register Producer</button>
+
+    <input id="transporterAddress" placeholder="Transporter Wallet">
+    <button onclick="registerTransporter()">Register Transporter</button>
+
+    <input id="distributorAddress" placeholder="Distributor Wallet">
+    <button onclick="registerDistributor()">Register Distributor</button>
+
+    <input id="retailerAddress" placeholder="Retailer Wallet">
+    <button onclick="registerRetailer()">Register Retailer</button>
+</div>
+
+<!-- ===================== PRODUCER ===================== -->
+<div id="producerPanel" class="panel hidden">
+    <h2>Producer – Create Batch</h2>
+
+    <input id="batchIdInput" placeholder="Batch ID">
+    <input id="productNameInput" placeholder="Product Name">
+    <input id="quantityInput" placeholder="Quantity">
+
+    <button onclick="createBatch()">Create Batch</button>
+
+    <h2 style="margin-top:25px;">Producer – Transfer Ownership</h2>
+    <input id="prodBatchId" placeholder="Batch ID">
+    <input id="prodNewOwner" placeholder="New Owner Wallet">
+
+    <button onclick="producerTransfer()">Transfer Ownership</button>
+</div>
+
+<!-- ===================== TRANSPORTER ===================== -->
+<div id="transporterPanel" class="panel hidden">
+    <h2>Transporter – Shipment Data</h2>
+
+    <input id="transBatchId" placeholder="Batch ID">
+    <input id="tempInput" placeholder="Temperature (°C)">
+    <input id="humidityInput" placeholder="Humidity (%)">
+    <input id="locationInput" placeholder="Location">
+    <button onclick="addSensorData()">Add Sensor Data</button>
+
+    <h2 style="margin-top:25px;">Transporter – Transfer Ownership</h2>
+    <input id="transNewBatchId" placeholder="Batch ID">
+    <input id="transNewOwner" placeholder="New Owner Wallet">
+    <button onclick="transporterTransfer()">Transfer Ownership</button>
+</div>
+
+<!-- ===================== DISTRIBUTOR ===================== -->
+<div id="distributorPanel" class="panel hidden">
+    <h2>Distributor – Transfer Ownership</h2>
+
+    <input id="distBatchId" placeholder="Batch ID">
+    <input id="distNewOwner" placeholder="New Owner Wallet">
+
+    <button onclick="transferOwnership()">Transfer Ownership</button>
+</div>
+
+<!-- ===================== RETAILER ===================== -->
+<div id="retailerPanel" class="panel hidden">
+    <h2>Retailer – Inspection</h2>
+
+    <input id="retBatchId" placeholder="Batch ID">
+
+    <select id="inspectionSelect">
+        <option value="true">Pass</option>
+        <option value="false">Fail</option>
+    </select>
+
+    <button onclick="markArrival()">Submit Inspection</button>
+</div>
+
+<!-- ===================== CUSTOMER ===================== -->
+<div id="customerPanel" class="panel hidden">
+    <h2>Customer – Product History</h2>
+
+    <input id="custBatchId" placeholder="Batch ID">
+    <button onclick="viewHistory()">View History</button>
+
+    <h3>Product Info</h3>
+    <pre id="productInfo"></pre>
+
+    <h3>Sensor Logs</h3>
+    <pre id="sensorLog"></pre>
+
+    <h3>Ownership Transfers</h3>
+    <pre id="transferLog"></pre>
+
+    <h3>QR Code</h3>
+    <canvas id="qrCanvas"></canvas>
+
+    <h3>Export JSON</h3>
+    <button onclick="exportJSON()">Export JSON</button>
+    <pre id="jsonOutput"></pre>
+</div>
+
+<!-- LIBRARIES -->
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<!-- MAIN SCRIPT -->
+<script src="app.js"></script>
+
+</body>
+</html>
